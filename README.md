@@ -26,7 +26,7 @@ Production Ready. Actively used in large production environments.
 
 * Redirecting reads to a single replica database.
 * Works with any database driver that works with ActiveRecord.
-* Supports Active Record 6.1, 7.0, 7.1, and 7.2, tested with MySQL on Ruby 3.1.6.
+* Supports Active Record 6.1, 7.0, 7.1, and 7.2, tested with MySQL on Ruby 3.1, 3.2, and 3.3.
     * Including model queries, AREL, direct select APIs, and `load_async` on Active Record 7.0+.
 * Transaction aware
     * Detects when a query is inside of a transaction and sends those reads to the primary by default.
@@ -352,7 +352,7 @@ Active Record must be `>= 6.1, < 7.3`. The upper bound follows the tested versio
 
 ## Running tests
 
-Use Ruby 3.1.6 and a running MySQL server. The suite creates two databases and recreates
+Use Ruby 3.1 or newer and a running MySQL server. The suite creates two databases and recreates
 their `users` tables. These databases intentionally do not replicate: different marker
 rows prove which connection executes each read. Every test uses the adapter installed
 by `ActiveRecordReplica.install!` with a `reader:` configuration.

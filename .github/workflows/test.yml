@@ -11,12 +11,14 @@ permissions:
 
 jobs:
   test:
-    name: Active Record ${{ matrix.active_record }} / Ruby 3.1.6
-    # setup-ruby builds only the newest 3.1.x for ubuntu-26.04; 24.04 still has the monolith's 3.1.6.
+    name: Active Record ${{ matrix.active_record }} / Ruby ${{ matrix.ruby }}
+    # setup-ruby builds only the newest patch of each series for ubuntu-26.04; 24.04 has exact versions.
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
+        # The monolith's Ruby releases: 3.1.6 today, then 3.2.10, then 3.3 (3.3.14 is the security floor).
+        ruby: ['3.1.6', '3.2.10', '3.3.14']
         active_record: ['~> 6.1.0', '~> 7.0.0', '~> 7.1.0', '~> 7.2.0']
     env:
       ACTIVE_RECORD_VERSION: ${{ matrix.active_record }}
@@ -42,7 +44,7 @@ jobs:
           sudo apt-get install -y default-libmysqlclient-dev
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.1.6'
+          ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: Report resolved dependencies
         run: |
