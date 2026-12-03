@@ -44,7 +44,8 @@ jobs:
           ruby-version: '3.1.6'
           bundler-cache: true
       - name: Report resolved dependencies
-        run: bundle exec ruby -r logger -r active_record -r mysql2 -e 'puts "Ruby #{RUBY_VERSION}, Active Record #{ActiveRecord.version}, mysql2 #{Mysql2::VERSION}"'
+        run: |
+          bundle exec ruby -r logger -r active_record -r mysql2 -e 'puts "Ruby #{RUBY_VERSION}, Active Record #{ActiveRecord.version}, mysql2 #{Mysql2::VERSION}"'
       - name: Run installation and routing tests on two MySQL databases
         env:
           MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
