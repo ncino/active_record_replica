@@ -12,7 +12,8 @@ permissions:
 jobs:
   test:
     name: Active Record ${{ matrix.active_record }} / Ruby 3.1.6
-    runs-on: ubuntu-latest
+    # setup-ruby builds only the newest 3.1.x for ubuntu-26.04; 24.04 still has the monolith's 3.1.6.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
